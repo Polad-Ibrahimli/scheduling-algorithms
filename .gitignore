@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated simulator output (regenerate with: python main.py)
+*_FCRS.txt
+*_SRTF.txt
+*_RR.txt
+results/
+
+# Submission archive
+*.zip
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
