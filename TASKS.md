@@ -9,7 +9,7 @@ breaks anyone else's work.
 | Person | Your job | Your files |
 |---|---|---|
 | **A — Polad** (lead) | Connect everything: read input, write output, run the program | `main.py`, `scheduler/parser.py`, `scheduler/output.py`, `README.md` |
-| **B — ______** | FCFS algorithm + statistics | `scheduler/algorithms/fcfs.py`, `scheduler/metrics.py` |
+| **B — Dinara** | FCFS algorithm + statistics | `scheduler/algorithms/fcfs.py`, `scheduler/metrics.py` |
 | **C — ______** | SRTF algorithm | `scheduler/algorithms/srtf.py` |
 | **D — ______** | Round Robin algorithm | `scheduler/algorithms/rr.py` |
 
