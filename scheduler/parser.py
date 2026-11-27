@@ -1,12 +1,6 @@
-"""Reads processes.txt into a list of Process objects.
-
-OWNER: Polad   (see TASKS.md)
-"""
-
+# Reads processes.txt into a list of Process objects.
 from __future__ import annotations
-
 from typing import List
-
 from scheduler.models import Process
 
 
@@ -24,7 +18,7 @@ def parse_processes(path: str) -> List[Process]:
                 continue
             if first_line:
                 first_line=False
-                if not line.strip()[0].isdigit(): #then it is a header file with text,no error just skip it
+                if not line.strip()[0].isdigit():
                     continue
             
             properties=line.strip().split(",")
