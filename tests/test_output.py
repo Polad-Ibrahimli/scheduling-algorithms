@@ -16,9 +16,9 @@ class OutputTest(unittest.TestCase):
             "time 1: idle\n"
             "time 2: running process: 2\n"
             "\n"
-            "Avarage waiting time: 0.5\n"
-            "Avarage turnaround time: 1.5\n"
-            "Avarage cpu usage : 66.67 %\n",
+            "Average waiting time: 0.5\n"
+            "Average turnaround time: 1.5\n"
+            "Average cpu usage: 66.67 %\n",
         )
 
 
