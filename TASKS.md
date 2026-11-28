@@ -60,8 +60,8 @@ timeline: [1, None, None, 2, 2]
 ```
 
 That is all an algorithm returns. **Algorithms do not print, do not write files,
-and do not calculate averages.** Person B's `metrics.py` calculates the averages
-from the timeline, and Polad's code writes the files.
+and do not calculate averages.** Dinara's `metrics.py` calculates the averages
+from the timeline, and Polad's `output.py` writes the files.
 
 ---
 

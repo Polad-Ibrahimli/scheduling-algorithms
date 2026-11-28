@@ -41,9 +41,11 @@ metric formulas, tie-breaking rules, Round Robin quantum.
 
 ## 8. Status
 
-- [ ] Parser, output writer, main
-- [ ] Metrics
-- [ ] FCFS
+- [x] Parser — Polad
+- [x] Output writer — Polad
+- [ ] Metrics — Dinara
+- [ ] main.py — Polad
+- [ ] FCFS — Dinara
 - [ ] SRTF
 - [ ] Round Robin
 - [ ] Presentation

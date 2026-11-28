@@ -4,7 +4,7 @@ Because every algorithm returns the same kind of Timeline, the metrics are
 computed ONCE here, from the timeline alone. Algorithm authors do not need to
 compute any statistics themselves.
 
-OWNER: ____________   (see TASKS.md)
+OWNER: Dinara   (see TASKS.md)
 """
 
 from __future__ import annotations

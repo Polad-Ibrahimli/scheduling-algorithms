@@ -5,10 +5,8 @@ from scheduler.models import Process
 
 
 def parse_processes(path: str) -> List[Process]:
-
     """Read processes.txt and return a list of Process objects. 
        Raises ValueError on bad input."""
-    
     processes=[]
     seen_ids=set()
     with open(path) as f:
