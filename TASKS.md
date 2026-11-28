@@ -10,8 +10,8 @@ breaks anyone else's work.
 |---|---|---|
 | **A — Polad** (lead) | Connect everything: read input, write output, run the program | `main.py`, `scheduler/parser.py`, `scheduler/output.py`, `README.md` |
 | **B — Dinara** | FCFS algorithm + statistics | `scheduler/algorithms/fcfs.py`, `scheduler/metrics.py` |
-| **C — ______** | SRTF algorithm | `scheduler/algorithms/srtf.py` |
-| **D — ______** | Round Robin algorithm | `scheduler/algorithms/rr.py` |
+| **C — Nilay** | SRTF algorithm | `scheduler/algorithms/srtf.py` |
+| **D — Sevda** | Round Robin algorithm | `scheduler/algorithms/rr.py` |
 
 Each person also owns the test file with the same name, e.g. `tests/test_fcfs.py`.
 
