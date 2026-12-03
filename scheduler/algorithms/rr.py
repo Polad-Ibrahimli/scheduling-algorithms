@@ -1,34 +1,44 @@
-"""Round Robin (preemptive, fixed time quantum).
-
-OWNER: ____________   (see TASKS.md)
-"""
+"""Round Robin (preemptive, fixed time quantum)."""
 
 from __future__ import annotations
 
+from collections import deque
 from typing import Sequence
 
 from scheduler.config import DEFAULT_QUANTUM
 from scheduler.models import Process, Timeline
 
-
 def schedule(processes: Sequence[Process], quantum: int = DEFAULT_QUANTUM) -> Timeline:
-    """Return the Round Robin timeline.
-
-    Rules:
-      - Ready queue is FIFO (use collections.deque).
-      - At each time step, first enqueue processes whose arrival_time == t
-        (ties: smaller pid first).
-      - The process at the front runs for up to `quantum` time units.
-      - If it finishes, it leaves. If its quantum expires and it still has work,
-        it goes to the BACK of the queue. Convention: processes that arrive at
-        the same time step the quantum expires are enqueued BEFORE the
-        preempted process.
-      - If the queue is empty, the step is idle (None).
-
-    Example (assignment sample, quantum=2): P1(arr 0, burst 2), P2(arr 1, burst 1) -> [1, 1, 2]
-
-    TODO: implement. Tests are in tests/test_rr.py.
-    """
+    """Return the Round Robin timeline (one pid or None per time unit)."""
     if quantum <= 0:
         raise ValueError("quantum must be a positive integer")
-    raise NotImplementedError("Round Robin")
+
+    remaining = {p.pid: p.burst_time for p in processes}
+
+    by_arrival = sorted(processes, key=lambda p: (p.arrival_time, p.pid))
+
+    queue = deque()   
+    timeline = []
+    current = None   
+    used = 0          
+    t = 0
+
+    while any(r > 0 for r in remaining.values()):
+        for p in by_arrival:
+            if p.arrival_time == t:
+                queue.append(p.pid)
+
+        if current is not None and (remaining[current] == 0 or used == quantum):
+            if remaining[current] > 0:
+                queue.append(current)  
+            current = None
+
+        if current is None and queue:
+            current = queue.popleft()
+            used = 0
+        timeline.append(current)
+        if current is not None:
+            remaining[current] -= 1
+            used += 1
+        t += 1
+    return timeline
