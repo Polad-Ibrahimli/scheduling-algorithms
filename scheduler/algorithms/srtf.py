@@ -1,34 +1,25 @@
-"""Shortest Remaining Time First (preemptive SJF).
-
-OWNER: ____________   (see TASKS.md)
-"""
-
 from __future__ import annotations
 
 from typing import Sequence
 
 from scheduler.models import Process, Timeline
 
-
 def schedule(processes: Sequence[Process]) -> Timeline:
-    """Return the SRTF timeline.
+  remaining = {p.pid: p.burst_time for p in processes}
+  timeline = []
+  current_pid = None
+  current_time = 0
 
-    Rules:
-      - At each time step, first add processes whose arrival_time == t to the ready set.
-      - Run the ready process with the smallest REMAINING time for one time unit.
-      - Preemptive: the choice is re-made every time unit, so a newly arrived
-        shorter process takes the CPU immediately.
-      - Tie-breaking (same remaining time), in order:
-          1. keep the process that is currently running (avoids a needless switch)
-          2. earlier arrival_time
-          3. smaller pid
-      - If nothing is ready, the step is idle (None).
-
-    Tip: keep remaining times in a local dict {pid: remaining}; Process is immutable.
-
-    Example (assignment sample): P1(arr 0, burst 2), P2(arr 1, burst 1) -> [1, 1, 2]
-      (at t=1 both have remaining 1, so P1 keeps the CPU by rule 1)
-
-    TODO: implement. Tests are in tests/test_srtf.py.
-    """
-    raise NotImplementedError("SRTF")
+  while any(time > 0 for time in remaining.values()):
+    ready = [p for p in processes if p.arrival_time <= current_time and remaining[p.pid] > 0]
+    if not ready:
+        timeline.append(None)
+        current_pid = None
+        current_time += 1
+        continue
+    selected = min(ready, key=lambda p: (remaining[p.pid], 0 if p.pid == current_pid else 1,  p.arrival_time, p.pid))
+    timeline.append(selected.pid)
+    remaining[selected.pid] -= 1
+    current_pid = selected.pid
+    current_time += 1
+  return timeline
