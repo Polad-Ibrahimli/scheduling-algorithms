@@ -1,7 +1,0 @@
-TODO before submission (max 5 sentences, required by the assignment):
-
-<Name A> set up the project structure, input parser, output writer and design notes, and integrated the final program.
-<Name B> implemented the First-Come-First-Served algorithm and the statistics calculation.
-<Name C> implemented the Shortest Remaining Time First algorithm.
-<Name D> implemented the Round Robin algorithm.
-All members wrote tests for their parts and prepared their section of the presentation.
