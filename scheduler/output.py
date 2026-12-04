@@ -1,15 +1,3 @@
-"""Writes a timeline + metrics to an output file.
-
-Sample from the assignment (GroupName_FCRS.txt):
-
-    time 0: running process: 1
-    time 1: running process: 1
-    time 2: running process: 2
-
-    Avarage waiting time: 0.5
-    Avarage turnaround time: 1.5
-    Avarage cpu usage : 100.00 %
-"""
 from __future__ import annotations
 from scheduler.models import Metrics, Timeline
 
@@ -24,7 +12,7 @@ def format_results(timeline: Timeline, metrics: Metrics) -> str:
         else:
             text+=f"time {i}: running process: {timeline[i]}\n"
     text+="\n"
-    text+=f"Average waiting time: {metrics.avg_waiting_time}\nAverage turnaround time: {metrics.avg_turnaround_time}\nAverage cpu usage: {metrics.cpu_usage_percent:.2f} %\n"
+    text+=f"Average waiting time: {round(metrics.avg_waiting_time,2)}\nAverage turnaround time: {round(metrics.avg_turnaround_time,2)}\nAverage cpu usage: {metrics.cpu_usage_percent:.2f} %\n"
     return text
         
 def write_results(path: str, timeline: Timeline, metrics: Metrics) -> None:
