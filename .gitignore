@@ -6,7 +6,7 @@ venv/
 .pytest_cache/
 
 # Generated simulator output (regenerate with: python main.py)
-*_FCRS.txt
+*_FCFS.txt
 *_SRTF.txt
 *_RR.txt
 results/
@@ -20,3 +20,5 @@ results/
 .DS_Store
 Thumbs.db
 ~$*
+*_FCFS.txt
+POS_PROJECT.pdf
