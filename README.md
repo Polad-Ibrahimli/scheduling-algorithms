@@ -50,15 +50,16 @@ The `-m` flag runs `unittest` as a module from the project folder, so the import
 
 ## 3. Input format
 
-`processes.txt` is a comma-separated text file with one process per line:
+`processes.txt` is a comma-separated text file with one process per line. The file in this
+repository is the sample from the assignment:
 
 ```
 process_id, arrival_time, running_time
-1, 0, 8
-2, 1, 4
-3, 2, 2
-4, 3, 1
+1, 0, 2
+2, 1, 1
 ```
+
+The program works with any number of processes in this format.
 
 - The first line is a header. It is skipped if it does not start with a digit, so a file
   without a header also works.
@@ -73,19 +74,21 @@ for example `Line: 3: Duplicate process id encountered...`.
 ## 4. Output format
 
 One file per algorithm, named `<GroupName>_<ALGORITHM>.txt`. One line per time unit, then the
-three statistics:
+three statistics. For the sample `processes.txt`, `The Div(a)s_FCFS.txt` contains:
 
 ```
 time 0: running process: 1
-time 1: running process: 2
-time 2: running process: 3
-...
-time 14: running process: 1
+time 1: running process: 1
+time 2: running process: 2
 
-Average waiting time: 2.75
-Average turnaround time: 6.5
+Average waiting time: 0.5
+Average turnaround time: 2.0
 Average cpu usage: 100.00 %
 ```
+
+On this small sample all three algorithms produce the same timeline. With SRTF, at time 1
+both processes have 1 unit left, so the running process P1 keeps the CPU (see the tie-breaking
+rules below). With Round Robin, P1 finishes within its first quantum of 2.
 
 - `time t: idle` is written when no process is ready at time unit `t`.
 - Average waiting and turnaround times are rounded to 2 decimal places.
@@ -95,7 +98,7 @@ Average cpu usage: 100.00 %
 
 ```
 main.py                    entry point: parse, run the 3 algorithms, write the 3 reports
-processes.txt              sample input
+processes.txt              sample input from the assignment
 scheduler/
     config.py              group name, input file name, RR quantum, algorithm codes
     models.py              shared data types: Process, Timeline, Metrics
@@ -180,7 +183,20 @@ The averages are taken over all processes. CPU usage is:
 CPU usage = (time units that are not idle) / (total time units) * 100
 ```
 
-### Example: the 4 processes in `processes.txt`
+### Example used in our presentation
+
+The assignment's sample is too small to show any difference between the algorithms, so our
+presentation uses a larger example with 4 processes:
+
+```
+process_id, arrival_time, running_time
+1, 0, 8
+2, 1, 4
+3, 2, 2
+4, 3, 1
+```
+
+To try it, put these lines in `processes.txt` and run `python main.py`. The results:
 
 | Algorithm | Timeline | Avg waiting | Avg turnaround | CPU usage |
 |---|---|---|---|---|
