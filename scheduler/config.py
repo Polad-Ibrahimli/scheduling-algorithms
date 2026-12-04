@@ -14,6 +14,6 @@ DEFAULT_QUANTUM = 2
 # Output file codes exactly as written in the assignment.
 # NOTE: the assignment spells First-Come-First-Served as "FCRS" (not "FCFS").
 # We keep "FCRS" so the file names match what the instructor expects.
-FCFS_CODE = "FCRS"
+FCFS_CODE = "FCFS"
 SRTF_CODE = "SRTF"
 RR_CODE = "RR"

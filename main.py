@@ -1,25 +1,34 @@
-"""Entry point: python main.py
-
-OWNER: Polad   (see TASKS.md)
-
-What it must do (from the assignment):
-  1. Read processes.txt from the current working directory (scheduler.parser).
-  2. Run each algorithm: scheduler.algorithms.fcfs / srtf / rr.
-     Each returns a Timeline (see scheduler/models.py).
-  3. Compute statistics for each timeline (scheduler.metrics.compute_metrics).
-  4. Write one output file per algorithm (scheduler.output), named with
-     config.GROUP_NAME and config.FCFS_CODE / SRTF_CODE / RR_CODE.
-"""
 
 from __future__ import annotations
-
 import sys
-
+from scheduler import config
+from scheduler.parser import parse_processes
+from scheduler.metrics import compute_metrics
+from scheduler.output import output_filename, write_results
+from scheduler.algorithms import fcfs, srtf, rr
 
 def main() -> int:
-    # TODO: implement.
-    raise NotImplementedError("main")
+    try:
+        processes=parse_processes(config.INPUT_FILE)
+    except (FileNotFoundError,ValueError) as e:
+        print("Error occurred: ",e)
 
+        return 1
+
+    runs = [
+        (config.FCFS_CODE, fcfs.schedule(processes)),
+        (config.SRTF_CODE, srtf.schedule(processes)),
+        (config.RR_CODE,   rr.schedule(processes, config.DEFAULT_QUANTUM)),
+    ]
+
+    for code,timeline in runs:
+        metrics=compute_metrics(processes,timeline)
+        filename=output_filename(config.GROUP_NAME,code)
+
+        write_results(filename,timeline,metrics)
+        print(f"Wrote {filename}")
+
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())
