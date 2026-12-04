@@ -1,9 +1,7 @@
+
 from __future__ import annotations
-
 from typing import Sequence
-
 from scheduler.models import Process,Timeline
-
 
 def schedule(processes:Sequence[Process])->Timeline:
     

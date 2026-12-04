@@ -1,12 +1,8 @@
-# Reads processes.txt into a list of Process objects.
 from __future__ import annotations
 from typing import List
 from scheduler.models import Process
 
-
 def parse_processes(path: str) -> List[Process]:
-    """Read processes.txt and return a list of Process objects. 
-       Raises ValueError on bad input."""
     processes=[]
     seen_ids=set()
     with open(path) as f:
@@ -43,7 +39,4 @@ def parse_processes(path: str) -> List[Process]:
             processes.append(Process(pid,arrival_time,running_time))
 
     return processes
-
-if __name__=="__main__":
-    print(parse_processes("processes.txt"))
 
